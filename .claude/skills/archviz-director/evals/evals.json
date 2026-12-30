@@ -1,0 +1,35 @@
+{
+  "skill_name": "archviz-director",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "معي مخطط PDF لفيلا دورين، أبعاد الأرض 20x25 متر. أبغى أشوفها مجسمة في بلندر وبعدين فيديو قصير للعميل. المخطط في مجلد التنزيلات باسم villa_ground.pdf",
+      "expected_output": "Reads the PDF first and reports what it found, calibrates scale from a dimension string and verifies it against a second element, asks a single numbered message covering ceiling height, storeys, wall build-up, window heads/sills, roof and north direction, then produces a full Build Spec with a shot list and waits for approval before touching Blender.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "ابنِ لي هذا المسقط في بلندر بسرعة، ما عندي وقت للأسئلة",
+      "expected_output": "Holds the gate without being obstructive: states assumed defaults explicitly (3.0 m floor-to-floor, 200 mm slab, 2.10 m heads, flat roof), writes a compact Build Spec marking every assumption in OPEN QUESTIONS, and asks only for confirmation rather than a full interview. Does not silently invent design decisions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "المودل جاهز في بلندر. أبغى أصدره لأنريل وأسوي لقطات سينمائية للمشروع — مبنى مكتبي في الرياض، أبغى إضاءة الصباح",
+      "expected_output": "Uses ue_bridge.py for the export rather than hand-derived flags, runs sun.py for Riyadh coordinates to pick a real morning sun angle and reports its elevation/quality, writes a shot list following shot-language.md (real focal lengths, eye height, no full orbit, cut on reveal), emits an Unreal Python script the architect can paste, and flags that the Unreal MCP is not currently live.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "عندي DWG للمشروع، ابدأ منه",
+      "expected_output": "Recognizes DWG as a closed binary format, asks for a DXF or PDF export instead of attempting to parse it, and explains the unit ambiguity that DXF carries so the architect brings the right file the first time.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "احسب لي حديد التسليح للأعمدة في هذا المشروع وكم كمية الخرسانة",
+      "expected_output": "Recognizes this as structural work outside its scope and hands off to arch-engineer rather than attempting sizing or BOQ itself.",
+      "files": []
+    }
+  ]
+}
